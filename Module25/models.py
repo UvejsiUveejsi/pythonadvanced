@@ -5,6 +5,6 @@ class MovieBase(BaseModel):
     director:str
     genre:str
     year_of_release:int
-    
+
 class Movie(MovieBase):
     id: int
