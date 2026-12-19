@@ -1,8 +1,6 @@
 import sqlite3
 
 from pandas.errors import DatabaseError
-
-
 def get_db_conn():
     conn = sqlite3.connect('database.db')
     conn.row_factory = sqlite3.Row
@@ -12,14 +10,17 @@ def init_db():
     conn = get_db_conn()
     try:
         conn.execute(""" 
-        CREATE TABLE IF NOT EXISTS items (
+        CREATE TABLE IF NOT EXISTS items(
            id integer primary key autoincrement,
-           name varchar(180) not null,
+           name TEXT not null,
            description TEXT
         )
-    """)
+        """)
         conn.commit()
     except DatabaseError as e:
         print(e)
     finally:
         conn.close()
+
+if __name__=="__main__":
+    init_db()
